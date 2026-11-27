@@ -63,7 +63,7 @@ Nothing comes from a UI kit; the decoration is the game's own art:
 
 ## Browser development preview
 
-The **try it out** menu opens `try-it-out.html`, with a click-to-launch game
+The **try it** menu opens `try-it-out.html`, with a click-to-launch game
 window and a larger view that keeps the site menu visible. The current preview
 supports 48 of 55 enemy encounters; saves stay in the browser's local storage.
 
