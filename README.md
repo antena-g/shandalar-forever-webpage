@@ -93,11 +93,10 @@ Use a desktop browser with WebGL 2, a mouse and keyboard. Saves are specific to
 the browser and hosting origin; changing the site's domain does not transfer
 existing local saves. The page does not publish itself or configure hosting.
 
-The existing manual GitHub Pages workflow now checks out an explicit game commit
-(with its Phase submodule), builds WASM without fixtures, and packages it into
-the site. Its default is the reviewed November 16 development version. Before
-running that remote workflow, the selected game commit and its referenced Phase
-commit must exist on their remotes. Local builds do not push or deploy anything.
+The manual GitHub Pages workflow checks out the latest commit on the game
+repository's default branch, including its pinned Phase submodule, builds WASM
+without fixtures, and packages it into the site. Each run logs both revisions.
+The game commit and its referenced Phase commit must be available on GitHub.
 
 Packaging checks: `uv run python -m unittest discover -s tests -v`.
 
@@ -114,9 +113,9 @@ have the same owner. GitHub reports that as **Repository not found**.
    Actions → New repository secret**. Name it **GAME_SOURCE_TOKEN** and save the
    token there. The workflow uses it for the game checkout and recursive Phase
    submodule, then removes the checkout credentials.
-3. Publish the selected Phase commit first, then the game commit that references
-   it, and the website workflow change. The selected `game_ref` and its submodule
-   commit must exist on GitHub; a token does not upload local commits.
+3. Publish the Phase commit first, then the game commit that references it to
+   the game repository’s default branch. Publish the website workflow change.
+   The workflow builds the latest remote game commit and its pinned submodule.
 4. Start a **new** Deploy website run using the updated workflow. Re-running an
    old failed run can still use the old workflow definition.
 

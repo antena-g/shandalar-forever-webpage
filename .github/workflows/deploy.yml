@@ -5,11 +5,6 @@ name: Deploy website
 
 on:
   workflow_dispatch:
-    inputs:
-      game_ref:
-        description: "Game commit to build (must be pushed, including its Phase submodule)"
-        required: true
-        default: "2e88bd044bda4c6ab3fa8c1419fc3bb69d132d1f"
 
 permissions:
   contents: read
@@ -43,9 +38,14 @@ jobs:
           repository: antena-g/shandalar-forever
           token: ${{ secrets.GAME_SOURCE_TOKEN }}
           persist-credentials: false
-          ref: ${{ inputs.game_ref }}
           path: game-source
           submodules: recursive
+
+      - name: Record game and Phase revisions
+        working-directory: game-source
+        run: |
+          git rev-parse HEAD
+          git submodule status --recursive
 
       - name: Build the production browser game
         working-directory: game-source
